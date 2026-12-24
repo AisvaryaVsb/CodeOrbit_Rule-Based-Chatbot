@@ -1,0 +1,73 @@
+{
+  "spelling_corrections": {
+    "helo": "hello",
+    "helllo": "hello",
+    "hii": "hi",
+    "hy": "hi",
+    "byee": "bye",
+    "goodby": "goodbye",
+    "thnaks": "thanks",
+    "thx": "thanks",
+    "thanx": "thanks",
+    "pyhton": "python",
+    "pythn": "python",
+    "javscript": "javascript",
+    "javascrpt": "javascript",
+    "flsk": "flask",
+    "sqlit": "sqlite",
+    "databse": "database",
+    "algoritm": "algorithm",
+    "algorthm": "algorithm",
+    "progrmming": "programming",
+    "programing": "programming",
+    "artifical": "artificial",
+    "inteligence": "intelligence",
+    "machne": "machine",
+    "learing": "learning",
+    "cybersecurty": "cybersecurity",
+    "motivatee": "motivate",
+    "interveiw": "interview",
+    "placment": "placement",
+    "resum": "resume",
+    "waht": "what",
+    "wht": "what",
+    "expalin": "explain",
+    "explian": "explain",
+    "nam": "name",
+    "tim": "time",
+    "dat": "date",
+    "hlp": "help"
+  },
+  "stop_words": [
+    "a", "an", "the", "is", "are", "was", "were", "be", "been", "being",
+    "do", "does", "did", "can", "could", "would", "should", "will",
+    "of", "in", "on", "at", "to", "for", "with", "by", "from", "about",
+    "and", "or", "but", "if", "so", "than", "that", "this", "these", "those",
+    "it", "its", "me", "my", "you", "your", "we", "our", "they", "their",
+    "please", "kindly", "tell", "just", "really", "very"
+  ],
+  "sentiment": {
+    "positive": [
+      "good", "great", "awesome", "amazing", "excellent", "helpful", "nice",
+      "love", "like", "happy", "glad", "thanks", "thank", "cool", "best",
+      "clear", "smart", "wonderful", "fantastic", "brilliant", "perfect",
+      "appreciate", "enjoy", "impressive", "useful", "motivating"
+    ],
+    "negative": [
+      "bad", "worst", "terrible", "awful", "poor", "useless", "wrong",
+      "hate", "dislike", "sad", "angry", "frustrated", "confused", "error",
+      "broken", "slow", "boring", "unhelpful", "annoying", "stressed",
+      "tired", "fail", "failed", "issue", "problem", "bug", "disappointed"
+    ]
+  },
+  "suggested_questions": [
+    "What is Python?",
+    "My name is Aisvarya",
+    "What is a rule-based chatbot?",
+    "What time is it?",
+    "How to prepare for placement interviews?",
+    "Explain Flask",
+    "Motivate me",
+    "Tell me a joke"
+  ]
+}

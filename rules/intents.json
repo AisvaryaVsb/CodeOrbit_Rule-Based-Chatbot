@@ -1,0 +1,236 @@
+{
+  "intents": [
+    {
+      "intent_id": "greetings",
+      "intent_name": "Greetings",
+      "description": "Welcomes the user and initiates conversation.",
+      "keywords": ["hello", "hi", "hey", "good morning", "good afternoon", "good evening", "greetings", "namaste", "howdy", "hola"],
+      "patterns": [
+        "^\\s*(hi|hello|hey|howdy|hola|namaste)\\b[!.]*$",
+        "\\bgood\\s+(morning|afternoon|evening|day)\\b",
+        "\\b(hello|hi|hey)\\s+(there|rulewise|bot|assistant)\\b"
+      ],
+      "responses": [
+        "Hello{name_suffix}! Welcome to RuleWise AI. How can I help you today?",
+        "Hi there{name_suffix}! I'm RuleWise AI — ready for clear, explainable answers. What would you like to explore?",
+        "Hey{name_suffix}! Great to see you. Ask me about programming, technology, study tips, or test how my rules work!"
+      ],
+      "priority": 90,
+      "examples": ["Hello!", "Good morning", "Hey RuleWise", "Hi there"]
+    },
+    {
+      "intent_id": "farewells",
+      "intent_name": "Farewells",
+      "description": "Ends a conversation politely.",
+      "keywords": ["bye", "goodbye", "see you", "take care", "good night", "farewell", "exit", "quit", "catch you later"],
+      "patterns": [
+        "^\\s*(bye|goodbye|farewell|cya|exit|quit)\\b[!.]*$",
+        "\\b(see\\s+you(\\s+later|\\s+soon)?|take\\s+care|good\\s+night|have\\s+a\\s+great\\s+day)\\b"
+      ],
+      "responses": [
+        "Goodbye{name_suffix}! Have a productive day ahead.",
+        "See you soon{name_suffix}! Feel free to return anytime you need rule-based assistance.",
+        "Take care{name_suffix}! Your conversation has been saved in History."
+      ],
+      "priority": 90,
+      "examples": ["Bye!", "See you later", "Good night", "Goodbye"]
+    },
+    {
+      "intent_id": "personal_intro",
+      "intent_name": "Personal Introduction",
+      "description": "Handles user name sharing, preferences, and memory recall.",
+      "keywords": ["my name is", "i am", "call me", "what is my name", "who am i", "remember my", "my favorite", "forget my name"],
+      "patterns": [
+        "\\bmy\\s+name\\s+is\\s+([a-zA-Z][a-zA-Z\\s]{1,30})",
+        "\\bcall\\s+me\\s+([a-zA-Z][a-zA-Z\\s]{1,25})",
+        "\\bi\\s+am\\s+([a-zA-Z]{2,20})\\b",
+        "\\b(what\\s+is|what's|tell\\s+me|do\\s+you\\s+know)\\s+my\\s+name\\b",
+        "\\bwho\\s+am\\s+i\\b",
+        "\\bmy\\s+favorite\\s+(language|topic|subject|color)\\s+is\\s+([a-zA-Z0-9+#.\\s]{1,25})"
+      ],
+      "responses": [
+        "Nice to meet you, {user_name}! I'll remember your name during our conversation.",
+        "Your name is {user_name}.",
+        "I don't know your name yet! Tell me by saying 'My name is ...' and I'll remember it."
+      ],
+      "priority": 95,
+      "examples": ["My name is Aisvarya", "What is my name?", "Call me Alex", "My favorite language is Python"]
+    },
+    {
+      "intent_id": "date_time",
+      "intent_name": "Date and Time",
+      "description": "Provides current server date, time, and day of the week.",
+      "keywords": ["time", "date", "today", "day", "clock", "current time", "what day", "month", "year"],
+      "patterns": [
+        "\\b(what|tell\\s+me|current)\\s+(is\\s+the\\s+|the\\s+)?(time|date|day)\\b",
+        "\\bwhat\\s+day\\s+is\\s+(it|today)\\b",
+        "\\btoday'?s\\s+date\\b"
+      ],
+      "responses": [
+        "The current time is {current_time} on {current_date} ({current_day}).",
+        "Today is {current_day}, {current_date}, and the current time is {current_time}."
+      ],
+      "priority": 88,
+      "examples": ["What time is it?", "What is today's date?", "What day is today?"]
+    },
+    {
+      "intent_id": "programming",
+      "intent_name": "Programming",
+      "description": "Answers questions about programming languages, DSA, web dev, and software engineering.",
+      "keywords": ["python", "java", "javascript", "flask", "sql", "sqlite", "html", "css", "algorithm", "data structure", "oop", "api", "git", "debugging", "recursion", "function", "variable", "programming", "code", "coding"],
+      "patterns": [
+        "\\b(what\\s+is|explain|tell\\s+me\\s+about|define)\\s+(python|flask|sql|sqlite|javascript|java|oop|recursion|api|git|html|css)\\b",
+        "\\b(object\\s+oriented|data\\s+structures?|algorithms?|rest\\s+api|clean\\s+code)\\b"
+      ],
+      "responses": [
+        "Programming is the craft of designing and writing structured instructions for computers. Ask me specifically about Python, Flask, SQL, OOP, APIs, or Data Structures!",
+        "Great programming question! Could you mention the specific topic (like Python, Flask, SQLite, OOP, or REST API) so I can give a focused rule-based explanation?"
+      ],
+      "priority": 80,
+      "examples": ["What is Python?", "Explain Flask", "What is OOP?", "Tell me about SQLite", "What is an API?"]
+    },
+    {
+      "intent_id": "technology",
+      "intent_name": "Technology",
+      "description": "Covers AI concepts, rule-based systems, cloud computing, cybersecurity, and databases.",
+      "keywords": ["rule based", "chatbot", "artificial intelligence", "machine learning", "cloud", "cybersecurity", "database", "nlp", "regex", "regular expression", "devops", "docker", "linux", "network", "technology", "iot"],
+      "patterns": [
+        "\\b(what\\s+is|explain|how\\s+does)\\s+(rule[-\\s]?based\\s+chatbot|artificial\\s+intelligence|machine\\s+learning|cloud\\s+computing|cybersecurity|nlp|regex|regular\\s+expressions?)\\b",
+        "\\b(difference\\s+between\\s+rule[-\\s]?based\\s+and\\s+(ai|llm|ml))\\b"
+      ],
+      "responses": [
+        "Technology keeps evolving rapidly! Ask me about rule-based chatbots, NLP, regular expressions, cloud computing, cybersecurity, or databases.",
+        "I have curated knowledge rules for core IT technologies including Regex, Rule-Based AI, Cloud, Cybersecurity, and Databases."
+      ],
+      "priority": 78,
+      "examples": ["What is a rule-based chatbot?", "Explain regular expressions", "What is cloud computing?", "What is cybersecurity?"]
+    },
+    {
+      "intent_id": "education",
+      "intent_name": "Education",
+      "description": "Helps with B.Tech studies, exam prep, projects, resume, and interview preparation.",
+      "keywords": ["study", "exam", "interview", "resume", "project", "btech", "placement", "learn", "career", "internship", "viva", "presentation", "notes"],
+      "patterns": [
+        "\\b(how\\s+to\\s+prepare\\s+for|tips\\s+for)\\s+(interviews?|placements?|exams?|viva)\\b",
+        "\\b(b\\.?tech|final\\s+year\\s+project|resume\\s+tips|study\\s+plan)\\b"
+      ],
+      "responses": [
+        "For strong technical interviews and B.Tech projects, focus on problem-solving, clean modular code, SQL fundamentals, and being able to explain your architecture clearly.",
+        "Consistent daily practice beats cramming! Break study goals into 45-minute focused blocks and build small working prototypes to reinforce concepts."
+      ],
+      "priority": 75,
+      "examples": ["How to prepare for placement interviews?", "Give me resume tips", "How should I explain my final year project?"]
+    },
+    {
+      "intent_id": "motivation",
+      "intent_name": "Motivation",
+      "description": "Provides encouragement, productivity boosts, and positive mindset tips.",
+      "keywords": ["motivate", "motivation", "quote", "inspire", "stressed", "tired", "give up", "confidence", "focus", "encouragement"],
+      "patterns": [
+        "\\b(motivate\\s+me|give\\s+me\\s+(a\\s+)?(quote|motivation)|feeling\\s+(down|stressed|tired|overwhelmed))\\b",
+        "\\bi\\s+(feel\\s+like\\s+giving\\s+up|need\\s+motivation|can'?t\\s+do\\s+this)\\b"
+      ],
+      "responses": [
+        "Small, steady progress compounds into remarkable results. Every bug you solve makes you a sharper engineer—keep going{name_suffix}!",
+        "You don't need to know everything today. Master one concept at a time, take a short breather, and tackle the next step with confidence.",
+        "\"Clarity precedes mastery.\" Break the challenge into the smallest next action and start there."
+      ],
+      "priority": 74,
+      "examples": ["Motivate me", "Give me a quote", "I am feeling stressed about exams"]
+    },
+    {
+      "intent_id": "general_knowledge",
+      "intent_name": "General Knowledge",
+      "description": "Answers factual general knowledge questions covered in the rule store.",
+      "keywords": ["capital", "planet", "sun", "earth", "india", "computer", "internet", "invented", "largest", "ocean", "who are you", "rulewise"],
+      "patterns": [
+        "\\b(who\\s+are\\s+you|what\\s+is\\s+rulewise(\\s+ai)?|what\\s+can\\s+you\\s+do)\\b",
+        "\\bcapital\\s+of\\s+(india|france|japan|usa)\\b",
+        "\\b(largest\\s+planet|invented\\s+the\\s+world\\s+wide\\s+web|father\\s+of\\s+computer)\\b"
+      ],
+      "responses": [
+        "I am RuleWise AI, an explainable, context-aware rule-based conversational assistant built with Python, Flask, SQLite, and deterministic pattern matching.",
+        "That's a great general knowledge question! I know facts about computing history, capitals, planets, and RuleWise AI itself."
+      ],
+      "priority": 72,
+      "examples": ["Who are you?", "What is RuleWise AI?", "What is the capital of India?", "Who is the father of computer?"]
+    },
+    {
+      "intent_id": "help_support",
+      "intent_name": "Help and Support",
+      "description": "Explains RuleWise AI features and how users or admins can interact with it.",
+      "keywords": ["help", "support", "features", "how to use", "guide", "commands", "explainability", "why this response", "admin", "playground"],
+      "patterns": [
+        "^\\s*help\\b[?!.]*$",
+        "\\b(how\\s+(do\\s+i|to)\\s+use|what\\s+features|need\\s+help|how\\s+does\\s+rulewise\\s+work)\\b"
+      ],
+      "responses": [
+        "You can ask me questions about Programming, Technology, General Knowledge, Education, Date & Time, or Motivation. Click 'Why this response?' below any reply to inspect the exact rule, keywords, intent, and confidence score!",
+        "Need help navigating? Use the sidebar to open Chat Assistant, Conversation History, Analytics, Rule Management (Admin), Rule Testing Playground, or Settings."
+      ],
+      "priority": 85,
+      "examples": ["Help", "How does RuleWise AI work?", "What can you do?"]
+    },
+    {
+      "intent_id": "thanks",
+      "intent_name": "Thanks and Appreciation",
+      "description": "Responds warmly to gratitude and positive acknowledgment.",
+      "keywords": ["thank", "thanks", "thank you", "appreciate", "helpful", "awesome", "great job", "nice", "good bot"],
+      "patterns": [
+        "\\b(thank\\s*you|thanks(\\s+a\\s+lot|\\s+so\\s+much)?|much\\s+appreciated)\\b",
+        "\\b(that\\s+was\\s+(very\\s+)?helpful|you\\s+are\\s+awesome|great\\s+answer)\\b"
+      ],
+      "responses": [
+        "You're very welcome{name_suffix}! Let me know if there's anything else I can explain.",
+        "Glad I could help{name_suffix}! Feel free to rate this response with the feedback buttons below.",
+        "Happy to assist{name_suffix}! Ask another question whenever you're ready."
+      ],
+      "priority": 86,
+      "examples": ["Thank you!", "Thanks a lot", "That was very helpful"]
+    },
+    {
+      "intent_id": "casual_conversation",
+      "intent_name": "Casual Conversation",
+      "description": "Handles small talk like 'how are you', jokes, and friendly banter.",
+      "keywords": ["how are you", "how is it going", "what's up", "whats up", "joke", "funny", "bored", "weather", "hobby"],
+      "patterns": [
+        "\\b(how\\s+are\\s+you|how's\\s+it\\s+going|what'?s\\s+up|how\\s+do\\s+you\\s+do)\\b",
+        "\\b(tell\\s+me\\s+a\\s+joke|make\\s+me\\s+laugh)\\b"
+      ],
+      "responses": [
+        "I'm running smoothly on deterministic Python rules and ready to chat! How is your day going{name_suffix}?",
+        "All systems are green and my rule engine is sharp! What's on your mind today?"
+      ],
+      "priority": 70,
+      "examples": ["How are you?", "What's up?", "Tell me a joke"]
+    },
+    {
+      "intent_id": "feedback",
+      "intent_name": "Feedback",
+      "description": "Acknowledges user feedback, bug reports, or suggestions about the bot.",
+      "keywords": ["feedback", "suggestion", "improve", "bug", "wrong answer", "issue", "complaint", "rating", "review"],
+      "patterns": [
+        "\\b(give\\s+feedback|i\\s+have\\s+a\\s+suggestion|wrong\\s+answer|not\\s+what\\s+i\\s+asked|report\\s+an?\\s+issue)\\b"
+      ],
+      "responses": [
+        "Thank you for sharing feedback{name_suffix}! You can also use the thumbs-up or thumbs-down buttons below any response to log quality ratings directly into Analytics.",
+        "I appreciate your feedback! Administrators can review unanswered queries and refine rules anytime in the Rule Management panel."
+      ],
+      "priority": 76,
+      "examples": ["I have a suggestion", "That was a wrong answer", "Where can I give feedback?"]
+    },
+    {
+      "intent_id": "unknown",
+      "intent_name": "Unknown Intent",
+      "description": "Fallback intent when no deterministic rule matches above the confidence threshold.",
+      "keywords": [],
+      "patterns": [],
+      "responses": [
+        "I couldn't understand that question. Could you rephrase it or try one of the suggested topics below?",
+        "I don't have a matching rule for that query yet. I've logged it so an administrator can add a rule, or you can try rephrasing with clearer keywords."
+      ],
+      "priority": 0,
+      "examples": ["Explain quantum teleportation protocols in detail"]
+    }
+  ]
+}

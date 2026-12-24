@@ -1,0 +1,357 @@
+{
+  "rules": [
+    {
+      "rule_id": "RULE_GREET_001",
+      "intent_id": "greetings",
+      "name": "Standard Greeting",
+      "keywords": ["hello", "hi", "hey", "greetings", "namaste", "howdy", "hola"],
+      "phrases": ["hi there", "hello there", "hey there", "hello rulewise"],
+      "patterns": ["^\\s*(hi|hello|hey|howdy|hola|namaste)\\b[!.]*$", "\\b(hello|hi|hey)\\s+(there|rulewise|bot|assistant)\\b"],
+      "responses": [
+        "Hello{name_suffix}! Welcome to RuleWise AI. How can I help you today?",
+        "Hi there{name_suffix}! I'm RuleWise AI. Ask me anything about programming, tech, or general knowledge.",
+        "Hey{name_suffix}! Great to connect. Click 'Why this response?' below any reply to see how my rules work."
+      ],
+      "priority": 65,
+      "enabled": true
+    },
+    {
+      "rule_id": "RULE_GREET_002",
+      "intent_id": "greetings",
+      "name": "Time-of-Day Greeting",
+      "keywords": ["morning", "afternoon", "evening"],
+      "phrases": ["good morning", "good afternoon", "good evening"],
+      "patterns": ["\\bgood\\s+(morning|afternoon|evening)\\b"],
+      "responses": [
+        "Good day{name_suffix}! Welcome to RuleWise AI. What would you like to explore today?",
+        "Warm greetings{name_suffix}! How can RuleWise AI assist you right now?"
+      ],
+      "priority": 68,
+      "enabled": true
+    },
+    {
+      "rule_id": "RULE_FAREWELL_001",
+      "intent_id": "farewells",
+      "name": "Polite Farewell",
+      "keywords": ["bye", "goodbye", "farewell", "exit", "quit"],
+      "phrases": ["see you", "see you later", "take care", "good night", "catch you later"],
+      "patterns": ["^\\s*(bye|goodbye|farewell|cya|exit|quit)\\b[!.]*$", "\\b(see\\s+you|take\\s+care|good\\s+night)\\b"],
+      "responses": [
+        "Goodbye{name_suffix}! Have a productive day ahead.",
+        "See you soon{name_suffix}! Your conversation is saved in History whenever you want to revisit it."
+      ],
+      "priority": 90,
+      "enabled": true
+    },
+    {
+      "rule_id": "RULE_CTX_NAME_SET",
+      "intent_id": "personal_intro",
+      "name": "Capture User Name",
+      "keywords": [],
+      "phrases": [],
+      "patterns": ["\\bmy\\s+name\\s+is\\s+([a-zA-Z][a-zA-Z\\s]{1,30})", "\\bcall\\s+me\\s+([a-zA-Z][a-zA-Z\\s]{1,25})", "^\\s*i\\s+am\\s+([a-zA-Z]{2,20})\\b"],
+      "responses": [
+        "Nice to meet you, {captured_name}! I'll remember your name for this session.",
+        "Got it, {captured_name}! Welcome to RuleWise AI — nice to meet you!"
+      ],
+      "priority": 98,
+      "enabled": true
+    },
+    {
+      "rule_id": "RULE_CTX_NAME_GET",
+      "intent_id": "personal_intro",
+      "name": "Recall User Name",
+      "keywords": [],
+      "phrases": ["what is my name", "tell me my name", "do you know my name", "who am i"],
+      "patterns": ["\\b(what\\s+is|what's|tell\\s+me|do\\s+you\\s+know)\\s+my\\s+name\\b", "\\bwho\\s+am\\s+i\\b"],
+      "responses": [
+        "Your name is {user_name}."
+      ],
+      "priority": 99,
+      "enabled": true
+    },
+    {
+      "rule_id": "RULE_CTX_PREF_SET",
+      "intent_id": "personal_intro",
+      "name": "Remember Favorite Topic or Language",
+      "keywords": [],
+      "phrases": [],
+      "patterns": ["\\bmy\\s+favorite\\s+(language|topic|subject|color)\\s+is\\s+([a-zA-Z0-9+#.\\s]{1,25})"],
+      "responses": [
+        "Noted{name_suffix}! I'll remember that your favorite {pref_key} is {pref_value}."
+      ],
+      "priority": 96,
+      "enabled": true
+    },
+    {
+      "rule_id": "RULE_CTX_PREF_GET",
+      "intent_id": "personal_intro",
+      "name": "Recall Favorite Preference",
+      "keywords": [],
+      "phrases": ["what is my favorite", "what do i prefer"],
+      "patterns": ["\\bwhat\\s+(is|are)\\s+my\\s+favorite\\b"],
+      "responses": [
+        "{preference_summary}"
+      ],
+      "priority": 96,
+      "enabled": true
+    },
+    {
+      "rule_id": "RULE_TIME_001",
+      "intent_id": "date_time",
+      "name": "Current Time and Date Query",
+      "keywords": ["time", "date", "today", "day", "clock"],
+      "phrases": ["what time is it", "current time", "today's date", "what is the date", "what day is today"],
+      "patterns": ["\\b(what|current|tell\\s+me)\\s+(is\\s+the\\s+|the\\s+)?(time|date|day)\\b", "\\bwhat\\s+day\\s+is\\s+(it|today)\\b"],
+      "responses": [
+        "The current time is {current_time} on {current_date} ({current_day}).",
+        "Today is {current_day}, {current_date}, and the clock reads {current_time}."
+      ],
+      "priority": 89,
+      "enabled": true
+    },
+    {
+      "rule_id": "RULE_PROG_PYTHON",
+      "intent_id": "programming",
+      "name": "Python Programming Definition",
+      "keywords": ["python"],
+      "phrases": ["what is python", "explain python", "about python", "python language"],
+      "patterns": ["\\bpython\\b"],
+      "responses": [
+        "Python is a popular high-level programming language known for clean readability and versatility in web development, automation, AI, and data science.",
+        "Python is an interpreted, object-oriented programming language widely used for backend APIs (like Flask & Django), scripting, automation, and analytics."
+      ],
+      "priority": 85,
+      "enabled": true
+    },
+    {
+      "rule_id": "RULE_PROG_FLASK",
+      "intent_id": "programming",
+      "name": "Flask Web Framework",
+      "keywords": ["flask"],
+      "phrases": ["what is flask", "explain flask", "about flask"],
+      "patterns": ["\\bflask\\b"],
+      "responses": [
+        "Flask is a lightweight Python WSGI micro web framework that powers RuleWise AI. It gives developers flexible routing, Jinja2 templates, sessions, and clean modular blueprints."
+      ],
+      "priority": 85,
+      "enabled": true
+    },
+    {
+      "rule_id": "RULE_PROG_SQL",
+      "intent_id": "programming",
+      "name": "SQL and SQLite Databases",
+      "keywords": ["sql", "sqlite", "database"],
+      "phrases": ["what is sql", "what is sqlite", "explain sql", "explain sqlite"],
+      "patterns": ["\\b(sql|sqlite)\\b"],
+      "responses": [
+        "SQL (Structured Query Language) is used to query and manage relational databases. SQLite is a lightweight, file-based SQL engine ideal for embedded and local full-stack apps like RuleWise AI."
+      ],
+      "priority": 84,
+      "enabled": true
+    },
+    {
+      "rule_id": "RULE_PROG_WEB",
+      "intent_id": "programming",
+      "name": "HTML CSS JavaScript Stack",
+      "keywords": ["html", "css", "javascript", "js", "bootstrap"],
+      "phrases": ["what is html", "what is css", "what is javascript", "frontend stack"],
+      "patterns": ["\\b(html|css|javascript|bootstrap)\\b"],
+      "responses": [
+        "HTML structures web content, CSS styles the layout and visual theme (like RuleWise AI's pastel cards), and JavaScript adds real-time interactivity via Fetch API calls."
+      ],
+      "priority": 82,
+      "enabled": true
+    },
+    {
+      "rule_id": "RULE_PROG_OOP",
+      "intent_id": "programming",
+      "name": "Object-Oriented Programming & DSA",
+      "keywords": ["oop", "object oriented", "algorithm", "data structure", "recursion", "api", "rest", "git"],
+      "phrases": ["what is oop", "object oriented programming", "data structure", "what is an api", "what is git"],
+      "patterns": ["\\b(oop|object[-\\s]?oriented|data\\s+structures?|algorithms?|recursion|rest\\s+api|\\bapi\\b|\\bgit\\b)\\b"],
+      "responses": [
+        "Core software engineering pillars include OOP (Encapsulation, Inheritance, Polymorphism, Abstraction), Data Structures & Algorithms for efficiency, Git for version control, and REST APIs for clean client-server communication."
+      ],
+      "priority": 81,
+      "enabled": true
+    },
+    {
+      "rule_id": "RULE_TECH_RULEBOT",
+      "intent_id": "technology",
+      "name": "Rule-Based Chatbot Architecture",
+      "keywords": ["rule based", "rule-based", "chatbot", "explainable", "deterministic"],
+      "phrases": ["rule-based chatbot", "what is a rule based chatbot", "how do chatbots work", "no guesswork"],
+      "patterns": ["\\brule[-\\s]?based\\b", "\\bchatbot\\b"],
+      "responses": [
+        "A rule-based chatbot generates deterministic, predictable replies using predefined keywords, phrases, regular expressions, priority scoring, and conditional logic — with zero LLM guesswork and 100% explainability."
+      ],
+      "priority": 87,
+      "enabled": true
+    },
+    {
+      "rule_id": "RULE_TECH_REGEX",
+      "intent_id": "technology",
+      "name": "Regular Expressions & NLP",
+      "keywords": ["regex", "regular expression", "nlp", "natural language", "pattern matching"],
+      "phrases": ["regular expression", "what is regex", "what is nlp", "pattern matching"],
+      "patterns": ["\\b(regex|regular\\s+expressions?|nlp|natural\\s+language\\s+processing|pattern\\s+matching)\\b"],
+      "responses": [
+        "Regular Expressions (Regex) are formal character patterns used to match, extract, and validate structured text. Combined with tokenization and normalization, they form the backbone of deterministic NLP pipelines."
+      ],
+      "priority": 83,
+      "enabled": true
+    },
+    {
+      "rule_id": "RULE_TECH_CLOUD_SEC",
+      "intent_id": "technology",
+      "name": "Cloud Computing & Cybersecurity",
+      "keywords": ["cloud", "cybersecurity", "security", "encryption", "docker", "linux", "ai", "machine learning"],
+      "phrases": ["cloud computing", "what is cybersecurity", "artificial intelligence", "machine learning"],
+      "patterns": ["\\b(cloud\\s+computing|cybersecurity|artificial\\s+intelligence|machine\\s+learning|docker|linux)\\b"],
+      "responses": [
+        "Modern IT relies on Cloud Computing for scalable infrastructure, Cybersecurity for hashing, auth, and input sanitization, and AI/ML for data-driven systems — while Rule-Based systems remain essential where auditability and strict guarantees matter."
+      ],
+      "priority": 80,
+      "enabled": true
+    },
+    {
+      "rule_id": "RULE_EDU_INTERVIEW",
+      "intent_id": "education",
+      "name": "Placement & Interview Preparation",
+      "keywords": ["interview", "placement", "resume", "btech", "project", "viva", "exam", "study"],
+      "phrases": ["placement interview", "interview preparation", "final year project", "resume tips", "study tips"],
+      "patterns": ["\\b(interviews?|placements?|b\\.?tech|final\\s+year\\s+project|resume|viva|exams?)\\b"],
+      "responses": [
+        "To ace MNC placement interviews and B.Tech vivas: master Python/SQL fundamentals, practice explaining your architecture trade-offs (like deterministic rule engines vs. LLMs), and demonstrate clean, tested code."
+      ],
+      "priority": 79,
+      "enabled": true
+    },
+    {
+      "rule_id": "RULE_MOTIVATION_001",
+      "intent_id": "motivation",
+      "name": "Encouragement & Study Motivation",
+      "keywords": ["motivate", "motivation", "quote", "inspire", "stressed", "tired", "confidence"],
+      "phrases": ["motivate me", "give me a quote", "feeling stressed", "need motivation"],
+      "patterns": ["\\b(motivat(e|ion)|quote|inspir(e|ation)|stressed|tired|overwhelmed|confidence)\\b"],
+      "responses": [
+        "Every expert engineer started with a single line of code. Break your goal into small steps, celebrate steady progress, and keep building{name_suffix}!",
+        "\"Success is the sum of small efforts repeated day in and day out.\" Take a deep breath and tackle just one task right now{name_suffix}."
+      ],
+      "priority": 78,
+      "enabled": true
+    },
+    {
+      "rule_id": "RULE_GK_BOT_IDENTITY",
+      "intent_id": "general_knowledge",
+      "name": "About RuleWise AI",
+      "keywords": ["rulewise", "who are you", "what are you", "creator", "built"],
+      "phrases": ["who are you", "what is rulewise", "what is rulewise ai", "what are you"],
+      "patterns": ["\\b(who\\s+are\\s+you|what\\s+are\\s+you|what\\s+is\\s+rulewise(\\s+ai)?)\\b"],
+      "responses": [
+        "I am RuleWise AI — Smart Conversations. Clear Responses. No Guesswork. I run on a transparent Python rule engine with intent detection, session context, sentiment tagging, and full explainability."
+      ],
+      "priority": 91,
+      "enabled": true
+    },
+    {
+      "rule_id": "RULE_GK_FACTS",
+      "intent_id": "general_knowledge",
+      "name": "Curated General Knowledge Facts",
+      "keywords": ["capital", "india", "planet", "sun", "earth", "father of computer", "charles babbage", "www"],
+      "phrases": ["capital of india", "largest planet", "father of computer", "world wide web"],
+      "patterns": ["\\bcapital\\s+of\\s+india\\b", "\\blargest\\s+planet\\b", "\\bfather\\s+of\\s+computer\\b", "\\bworld\\s+wide\\s+web\\b"],
+      "responses": [
+        "Quick fact check: New Delhi is the capital of India, Jupiter is the largest planet in our solar system, Charles Babbage is known as the Father of the Computer, and Tim Berners-Lee invented the World Wide Web."
+      ],
+      "priority": 77,
+      "enabled": true
+    },
+    {
+      "rule_id": "RULE_HELP_001",
+      "intent_id": "help_support",
+      "name": "Help & Navigation Guide",
+      "keywords": ["help", "support", "guide", "features", "how to use", "why this response", "playground"],
+      "phrases": ["how does this work", "how to use", "what can you do", "why this response"],
+      "patterns": ["^\\s*help\\b[?!.]*$", "\\b(what\\s+can\\s+you\\s+do|how\\s+(to|do\\s+i)\\s+use|need\\s+help|features)\\b"],
+      "responses": [
+        "Here's what I can do: 1) Answer questions across 14 intents, 2) Remember your name & preferences in context, 3) Explain every reply via 'Why this response?', 4) Let admins manage & test rules in the Playground, and 5) Track real SQLite analytics!"
+      ],
+      "priority": 88,
+      "enabled": true
+    },
+    {
+      "rule_id": "RULE_THANKS_001",
+      "intent_id": "thanks",
+      "name": "Gratitude Response",
+      "keywords": ["thank", "thanks", "thank you", "appreciate", "helpful", "awesome", "great job"],
+      "phrases": ["thank you", "thanks a lot", "thanks so much", "very helpful"],
+      "patterns": ["\\b(thank\\s*you|thanks|much\\s+appreciated|very\\s+helpful)\\b"],
+      "responses": [
+        "You're very welcome{name_suffix}! Let me know if you'd like to ask anything else.",
+        "Glad that helped{name_suffix}! You can also inspect the rule trace or leave feedback below."
+      ],
+      "priority": 86,
+      "enabled": true
+    },
+    {
+      "rule_id": "RULE_CASUAL_HOWAREYOU",
+      "intent_id": "casual_conversation",
+      "name": "Casual Check-in",
+      "keywords": ["how are you", "whats up", "what's up", "how is it going"],
+      "phrases": ["how are you", "what's up", "whats up", "how is it going"],
+      "patterns": ["\\b(how\\s+are\\s+you|what'?s\\s+up|how'?s\\s+it\\s+going)\\b"],
+      "responses": [
+        "I'm doing great and running at 100% deterministic clarity! How are you doing today{name_suffix}?",
+        "All rules loaded and ready! What would you like to talk about{name_suffix}?"
+      ],
+      "priority": 84,
+      "enabled": true
+    },
+    {
+      "rule_id": "RULE_CASUAL_JOKE",
+      "intent_id": "casual_conversation",
+      "name": "Developer Humor",
+      "keywords": ["joke", "funny", "laugh"],
+      "phrases": ["tell me a joke", "make me laugh", "programming joke"],
+      "patterns": ["\\b(joke|funny|laugh)\\b"],
+      "responses": [
+        "Why do programmers prefer dark mode? Because light attracts bugs! (Though RuleWise AI prefers soft pastel clarity.)",
+        "A SQL query walks into a bar, walks up to two tables, and asks: 'Can I join you?'"
+      ],
+      "priority": 82,
+      "enabled": true
+    },
+    {
+      "rule_id": "RULE_FEEDBACK_001",
+      "intent_id": "feedback",
+      "name": "Feedback & Issue Reporting",
+      "keywords": ["feedback", "suggestion", "wrong answer", "improve", "complaint"],
+      "phrases": ["give feedback", "wrong answer", "have a suggestion"],
+      "patterns": ["\\b(feedback|suggestion|wrong\\s+answer|not\\s+helpful|report\\s+an?\\s+issue)\\b"],
+      "responses": [
+        "Thanks for the feedback{name_suffix}! Use the thumbs up/down buttons under any message to record satisfaction metrics, or ask an admin to refine rules in Rule Management."
+      ],
+      "priority": 80,
+      "enabled": true
+    },
+    {
+      "rule_id": "RULE_CTX_FOLLOWUP",
+      "intent_id": "general_knowledge",
+      "name": "Context Follow-up Handler",
+      "keywords": [],
+      "phrases": ["tell me more", "more details", "explain more"],
+      "patterns": ["^\\s*(tell\\s+me\\s+more|more\\s+details|elaborate|explain\\s+more|what\\s+else)\\b[?!.]*$"],
+      "responses": [
+        "{followup_response}"
+      ],
+      "priority": 94,
+      "enabled": true
+    }
+  ],
+  "fallback_responses": [
+    "I couldn't understand that question. Could you rephrase it?",
+    "I don't have a matching rule for that yet. Try asking about Python, Flask, SQLite, Rule-Based Chatbots, Date & Time, or click a suggested question below."
+  ]
+}
