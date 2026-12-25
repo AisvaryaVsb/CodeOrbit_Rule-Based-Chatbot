@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Admin Portal – {{ app_name }}{% endblock %}
+{% block header_title %}Administrator Control Center{% endblock %}
+{% block header_subtitle %}Secure rule governance, unknown query triage, conflict audits, and credentials.{% endblock %}
+
+{% block content %}
+<div id="adminUnauthView" class="{% if is_admin %}d-none{% endif %}">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="surface-card">
+        <div class="pastel-card bg-mint mb-4">
+          <h2 class="h5 fw-bold mb-1">Admin Sign In</h2>
+          <p class="small mb-0">Protected by PBKDF2-hashed credentials in SQLite.</p>
+        </div>
+        <form id="adminPageLoginForm" class="d-flex flex-column gap-3">
+          <div>
+            <label class="form-label small fw-semibold" for="adminUserInput">Username</label>
+            <input type="text" id="adminUserInput" class="form-control" value="admin" required />
+          </div>
+          <div>
+            <label class="form-label small fw-semibold" for="adminPassInput">Password</label>
+            <input type="password" id="adminPassInput" class="form-control" placeholder="Enter password" required />
+          </div>
+          <div class="small text-secondary">Demo login: <code>admin</code> / <code>admin123</code></div>
+          <div class="text-danger small d-none" id="adminPageLoginError"></div>
+          <button type="submit" class="btn-teal justify-content-center">Sign In to Admin Portal</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="adminAuthView" class="{% if not is_admin %}d-none{% endif %}">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div class="intent-pill">Signed in as <strong id="adminUsernameBadge">{{ admin_user or 'admin' }}</strong></div>
+    <div class="d-flex gap-2">
+      <a href="{{ url_for('rules_page') }}" class="btn-teal">Open Rule Manager</a>
+      <button class="btn-soft" id="adminLogoutBtn">Sign Out</button>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <div class="surface-card h-100">
+        <div class="section-heading">
+          <h2>Unknown Query Intelligence</h2>
+          <a href="{{ url_for('rules_page') }}">Resolve in Rules &rarr;</a>
+        </div>
+        <div id="adminUnknownList" class="d-flex flex-column gap-2 small text-secondary">Loading...</div>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="surface-card h-100">
+        <div class="section-heading">
+          <h2>Security: Change Admin Password</h2>
+        </div>
+        <form id="changePasswordForm" class="d-flex flex-column gap-3">
+          <div>
+            <label class="form-label small fw-semibold" for="curPwInput">Current Password</label>
+            <input type="password" id="curPwInput" class="form-control" required />
+          </div>
+          <div>
+            <label class="form-label small fw-semibold" for="newPwInput">New Password (min 6 chars)</label>
+            <input type="password" id="newPwInput" class="form-control" minlength="6" required />
+          </div>
+          <div class="small d-none" id="pwChangeStatus"></div>
+          <button type="submit" class="btn-teal align-self-start">Update Password</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Chat Assistant – {{ app_name }}{% endblock %}
+{% block header_title %}RuleWise Chat Assistant{% endblock %}
+{% block header_subtitle %}Explainable deterministic responses with session context &amp; sentiment insights.{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+  <div class="d-flex align-items-center gap-2 flex-wrap">
+    <button class="btn-teal" id="newChatBtn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      New Chat
+    </button>
+    <button class="btn-soft" id="clearMemoryBtn" title="Clear remembered name & preferences">
+      Reset Memory
+    </button>
+    <button class="btn-soft" id="exportChatTxtBtn">Export TXT</button>
+    <button class="btn-soft" id="exportChatJsonBtn">Export JSON</button>
+  </div>
+
+  <div class="d-flex align-items-center gap-2">
+    <span class="intent-pill" id="contextMemoryBadge">Context: Guest</span>
+    <button class="btn-soft" id="toggleAnalysisBtn">Hide Analysis Panel</button>
+  </div>
+</div>
+
+<div class="chat-layout" id="chatLayout">
+  <!-- Central Chat Conversation Area -->
+  <section class="chat-panel">
+    <div class="chat-messages" id="chatMessages"></div>
+
+    <div class="chat-suggestions" id="chatSuggestions"></div>
+
+    <form class="chat-input-bar" id="chatForm">
+      <input
+        type="text"
+        id="chatInput"
+        placeholder="Ask about Python, Flask, Rule-Based AI, or say 'My name is Aisvarya'..."
+        autocomplete="off"
+      />
+      <button type="submit" class="btn-teal" id="sendBtn">
+        <span>Send</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <!-- Right-Side Collapsible Response Analysis Panel (Rule Transparency Mode) -->
+  <aside class="analysis-panel" id="analysisPanel">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <div>
+        <h2 class="h6 fw-bold mb-0">Rule Transparency Panel</h2>
+        <div class="text-secondary" style="font-size: 0.76rem;">Live execution trace from Python engine</div>
+      </div>
+      <span class="badge rounded-pill bg-mint text-dark" id="traceStatusBadge">Ready</span>
+    </div>
+
+    <div id="analysisContent" class="small text-secondary">
+      <div class="p-3 rounded-4" style="background: var(--bg-subtle);">
+        Send a message or click <strong>"Why this response?"</strong> below any bot reply to inspect:
+        <ul class="mt-2 mb-0 ps-3">
+          <li>Normalized &amp; typo-corrected input</li>
+          <li>Extracted keywords</li>
+          <li>Detected intent &amp; multi-intents</li>
+          <li>Matched Rule ID, condition &amp; priority</li>
+          <li>Rule-based confidence &amp; sentiment</li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

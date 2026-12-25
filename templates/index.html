@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+{% block title %}Dashboard – {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <!-- LEFT DASHBOARD SECTION -->
+  <div class="col-xl-8 d-flex flex-column gap-4">
+    <!-- Section: Your Activities Today -->
+    <section>
+      <div class="section-heading">
+        <h2>Your Activities Today</h2>
+        <span class="sub">Live SQLite Metrics</span>
+      </div>
+      <div class="row g-3">
+        <div class="col-sm-6 col-lg-3">
+          <div class="pastel-card bg-mint h-100">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="stat-icon-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <span class="badge rounded-pill bg-white text-dark fw-semibold" id="statConvTodayBadge">0 today</span>
+            </div>
+            <div class="stat-value" id="statTotalConversations">0</div>
+            <div class="stat-label">Total Conversations</div>
+            <div class="stat-trend" id="statConvTrend">Stored sessions</div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+          <div class="pastel-card bg-pink h-100">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="stat-icon-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              </div>
+              <span class="badge rounded-pill bg-white text-dark fw-semibold" id="statTotalMsgsBadge">0 total</span>
+            </div>
+            <div class="stat-value" id="statMessagesToday">0</div>
+            <div class="stat-label">Messages Today</div>
+            <div class="stat-trend">Real-time chat volume</div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+          <div class="pastel-card bg-yellow h-100">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="stat-icon-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <span class="badge rounded-pill bg-white text-dark fw-semibold" id="statActiveRulesBadge">0 rules</span>
+            </div>
+            <div class="stat-value" id="statRulesMatched">0</div>
+            <div class="stat-label">Rules Matched</div>
+            <div class="stat-trend">Deterministic hits</div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+          <div class="pastel-card bg-lavender h-100">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="stat-icon-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </div>
+              <span class="badge rounded-pill bg-white text-dark fw-semibold">Fallback</span>
+            </div>
+            <div class="stat-value" id="statUnknownCount">0</div>
+            <div class="stat-label">Unanswered Questions</div>
+            <div class="stat-trend" id="statUnresolvedHits">0 pending review</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Chatbot Performance -->
+    <section>
+      <div class="section-heading">
+        <h2>Chatbot Performance</h2>
+        <a href="{{ url_for('analytics_page') }}">Full Analytics &rarr;</a>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="pastel-card bg-mint h-100">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="fw-semibold small">Successful Responses</span>
+              <span class="fw-bold" id="perfSuccessVal">0%</span>
+            </div>
+            <div class="progress bg-white bg-opacity-75 mb-2" style="height: 8px; border-radius: 999px;">
+              <div class="progress-bar" id="perfSuccessBar" style="width: 0%; background-color: var(--accent-teal); border-radius: 999px;"></div>
+            </div>
+            <div class="stat-trend" id="perfSuccessNote">Rule-matched replies vs total</div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="pastel-card bg-yellow h-100">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="fw-semibold small">Intent Recognition</span>
+              <span class="fw-bold" id="perfIntentVal">0%</span>
+            </div>
+            <div class="progress bg-white bg-opacity-75 mb-2" style="height: 8px; border-radius: 999px;">
+              <div class="progress-bar" id="perfIntentBar" style="width: 0%; background-color: #20252B; border-radius: 999px;"></div>
+            </div>
+            <div class="stat-trend">Across 14 predefined intents</div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="pastel-card bg-lavender h-100">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="fw-semibold small">User Satisfaction</span>
+              <span class="fw-bold" id="perfSatisfactionVal">0%</span>
+            </div>
+            <div class="progress bg-white bg-opacity-75 mb-2" style="height: 8px; border-radius: 999px;">
+              <div class="progress-bar" id="perfSatisfactionBar" style="width: 0%; background-color: var(--accent-teal); border-radius: 999px;"></div>
+            </div>
+            <div class="stat-trend" id="perfSatisfactionNote">Based on user feedback ratings</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Recent Conversations -->
+    <section class="surface-card">
+      <div class="section-heading">
+        <h2>Recent Conversations</h2>
+        <a href="{{ url_for('history_page') }}">View All History &rarr;</a>
+      </div>
+      <div id="recentConversationsList" class="d-flex flex-column gap-2">
+        <div class="text-secondary small py-3 text-center">Loading recent conversations...</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- RIGHT DASHBOARD SECTION -->
+  <div class="col-xl-4 d-flex flex-column gap-4">
+    <!-- Section: Chat Activity Calendar -->
+    <section class="surface-card">
+      <div class="section-heading">
+        <h2>Chat Activity</h2>
+        <span class="sub" id="calendarMonthLabel">This Month</span>
+      </div>
+      <div class="calendar-grid" id="activityCalendar"></div>
+      <div class="d-flex align-items-center justify-content-between mt-3 pt-2 border-top small text-secondary">
+        <span><span class="d-inline-block rounded-circle me-1" style="width:10px;height:10px;background:var(--pastel-mint);"></span> Active day</span>
+        <span><span class="d-inline-block rounded-circle me-1" style="width:10px;height:10px;background:var(--accent-teal);"></span> Today</span>
+      </div>
+    </section>
+
+    <!-- Section: Quick Actions -->
+    <section class="surface-card">
+      <div class="section-heading">
+        <h2>Quick Actions</h2>
+      </div>
+      <div class="row g-2">
+        <div class="col-6">
+          <a href="{{ url_for('chat_page') }}" class="pastel-card bg-mint d-block p-3 h-100">
+            <div class="fw-bold small mb-1">Start New Chat</div>
+            <div class="stat-trend m-0">Interactive assistant</div>
+          </a>
+        </div>
+        <div class="col-6">
+          <a href="{{ url_for('playground_page') }}" class="pastel-card bg-pink d-block p-3 h-100">
+            <div class="fw-bold small mb-1">Test Chatbot</div>
+            <div class="stat-trend m-0">Rule playground</div>
+          </a>
+        </div>
+        <div class="col-6">
+          <a href="{{ url_for('rules_page') }}" class="pastel-card bg-yellow d-block p-3 h-100">
+            <div class="fw-bold small mb-1">Manage Rules</div>
+            <div class="stat-trend m-0">Add &amp; audit rules</div>
+          </a>
+        </div>
+        <div class="col-6">
+          <a href="{{ url_for('analytics_page') }}" class="pastel-card bg-lavender d-block p-3 h-100">
+            <div class="fw-bold small mb-1">View Analytics</div>
+            <div class="stat-trend m-0">Charts &amp; CSV export</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Recent Insights -->
+    <section class="surface-card">
+      <div class="section-heading">
+        <h2>Recent Insights</h2>
+      </div>
+      <div class="d-flex flex-column gap-3 small">
+        <div class="p-3 rounded-4" style="background: var(--bg-subtle);">
+          <div class="text-secondary mb-1">Most Detected Intent</div>
+          <div class="fw-bold" id="insightTopIntent">—</div>
+        </div>
+        <div class="p-3 rounded-4" style="background: var(--bg-subtle);">
+          <div class="text-secondary mb-1">Most Frequently Asked Question</div>
+          <div class="fw-bold" id="insightTopFaq">—</div>
+        </div>
+        <div class="p-3 rounded-4" style="background: var(--bg-subtle);">
+          <div class="text-secondary mb-1">Unknown Queries Pending</div>
+          <div class="fw-bold" id="insightUnknown">—</div>
+        </div>
+        <div class="p-3 rounded-4" style="background: var(--bg-subtle);">
+          <div class="text-secondary mb-1">Latest User Feedback</div>
+          <div class="fw-bold" id="insightFeedback">—</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

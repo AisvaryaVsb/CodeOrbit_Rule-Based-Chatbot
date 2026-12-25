@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}Analytics Dashboard – {{ app_name }}{% endblock %}
+{% block header_title %}Analytics &amp; Insights{% endblock %}
+{% block header_subtitle %}Real-time metrics computed directly from SQLite conversations, rules, and feedback.{% endblock %}
+
+{% block head_extra %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-end gap-2 mb-4">
+  <button class="btn-soft" id="refreshAnalyticsBtn">Refresh Data</button>
+  <a href="/api/analytics/export" class="btn-teal">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    Export Analytics CSV
+  </a>
+</div>
+
+<!-- Top KPI Strip -->
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-3">
+    <div class="pastel-card bg-mint">
+      <div class="stat-label">Total Conversations</div>
+      <div class="stat-value" id="anaTotalConv">0</div>
+      <div class="stat-trend" id="anaConvToday">0 today</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="pastel-card bg-pink">
+      <div class="stat-label">Total Messages</div>
+      <div class="stat-value" id="anaTotalMsg">0</div>
+      <div class="stat-trend" id="anaMsgToday">0 today</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="pastel-card bg-yellow">
+      <div class="stat-label">Rule Match Rate</div>
+      <div class="stat-value" id="anaSuccessRate">0%</div>
+      <div class="stat-trend" id="anaUnknownCount">0 unknown queries</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="pastel-card bg-lavender">
+      <div class="stat-label">User Satisfaction</div>
+      <div class="stat-value" id="anaSatisfaction">0%</div>
+      <div class="stat-trend" id="anaFeedbackCounts">0 ratings collected</div>
+    </div>
+  </div>
+</div>
+
+<!-- Charts Grid -->
+<div class="row g-4 mb-4">
+  <div class="col-lg-8">
+    <div class="surface-card h-100">
+      <div class="section-heading">
+        <h2>Daily Conversation &amp; Message Activity</h2>
+        <span class="sub">Last 14 Days</span>
+      </div>
+      <div style="height: 280px;"><canvas id="dailyActivityChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="surface-card h-100">
+      <div class="section-heading">
+        <h2>Intent Distribution</h2>
+      </div>
+      <div style="height: 280px;"><canvas id="intentDoughnutChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="surface-card h-100">
+      <div class="section-heading">
+        <h2>Rule Usage Statistics</h2>
+        <span class="sub">Top Triggered Rules</span>
+      </div>
+      <div style="height: 260px;"><canvas id="ruleUsageBarChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="surface-card h-100">
+      <div class="section-heading">
+        <h2>Sentiment &amp; Unknown Query Trends</h2>
+      </div>
+      <div class="row g-3 align-items-center">
+        <div class="col-md-5" style="height: 240px;">
+          <canvas id="sentimentChart"></canvas>
+        </div>
+        <div class="col-md-7" style="height: 240px;">
+          <canvas id="unknownTrendChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Frequently Asked Questions & Least Used Rules -->
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="surface-card h-100">
+      <div class="section-heading">
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div id="faqTableContainer" class="small text-secondary">Loading...</div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="surface-card h-100">
+      <div class="section-heading">
+        <h2>Least Used Active Rules</h2>
+        <span class="sub">Rule Performance Tracking</span>
+      </div>
+      <div id="leastUsedRulesContainer" class="small text-secondary">Loading...</div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/analytics.js') }}"></script>
+{% endblock %}

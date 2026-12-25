@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Rule Testing Playground – {{ app_name }}{% endblock %}
+{% block header_title %}Rule Testing Playground{% endblock %}
+{% block header_subtitle %}Test single or batch queries against the live rule engine without polluting analytics.{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <!-- Left: Input & Sample Presets -->
+  <div class="col-lg-5">
+    <div class="surface-card h-100 d-flex flex-column gap-3">
+      <div class="section-heading mb-0">
+        <h2>Test Input</h2>
+        <span class="sub">Single or Multi-line</span>
+      </div>
+
+      <textarea
+        id="playgroundInput"
+        class="form-control"
+        rows="6"
+        placeholder="Enter one sentence or multiple lines (one per line) to test rule matching, multi-intent detection, and context..."
+      >Hello! What is Python?</textarea>
+
+      <div class="d-flex flex-wrap gap-2">
+        <button class="btn-teal" id="runPlaygroundBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Evaluate Rules
+        </button>
+        <button class="btn-soft" id="clearPlaygroundBtn">Clear</button>
+      </div>
+
+      <div class="pt-2 border-top">
+        <div class="small fw-semibold mb-2">Sample Test Scenarios</div>
+        <div class="d-flex flex-wrap gap-2">
+          <button class="suggestion-chip pg-preset" data-text="Hello! What is Python?">Multi-intent greeting + Python</button>
+          <button class="suggestion-chip pg-preset" data-text="My name is Aisvarya&#10;What is my name?">Context memory (2-turn)</button>
+          <button class="suggestion-chip pg-preset" data-text="waht is pyhton?">Typo correction</button>
+          <button class="suggestion-chip pg-preset" data-text="I am feeling stressed and tired about exams">Negative sentiment + motivation</button>
+          <button class="suggestion-chip pg-preset" data-text="Explain quantum cryptography entanglement">Unknown fallback</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right: Execution Trace & Decision Output -->
+  <div class="col-lg-7">
+    <div class="surface-card h-100">
+      <div class="section-heading">
+        <h2>Engine Evaluation Trace</h2>
+        <span class="sub" id="pgResultCount">Ready</span>
+      </div>
+      <div id="playgroundResults" class="d-flex flex-column gap-3">
+        <div class="p-4 rounded-4 text-center text-secondary small" style="background: var(--bg-subtle);">
+          Click <strong>Evaluate Rules</strong> to inspect detected intent, extracted keywords, candidate rules, winning rule, and final response.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/playground.js') }}"></script>
+{% endblock %}

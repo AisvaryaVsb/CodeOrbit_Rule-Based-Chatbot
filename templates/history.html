@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Conversation History – {{ app_name }}{% endblock %}
+{% block header_title %}Conversation History{% endblock %}
+{% block header_subtitle %}Search, inspect, delete, and export stored rule-based conversations.{% endblock %}
+
+{% block content %}
+<div class="surface-card mb-4">
+  <div class="row g-3 align-items-end">
+    <div class="col-md-5">
+      <label class="form-label small fw-semibold" for="historySearch">Search Keyword</label>
+      <input type="search" id="historySearch" class="form-control" placeholder="Search titles or message text..." />
+    </div>
+    <div class="col-md-4">
+      <label class="form-label small fw-semibold" for="historyDate">Filter by Date</label>
+      <input type="date" id="historyDate" class="form-control" />
+    </div>
+    <div class="col-md-3 d-flex gap-2">
+      <button class="btn-teal flex-grow-1 justify-content-center" id="historyFilterBtn">Apply Filter</button>
+      <button class="btn-soft" id="historyResetBtn">Reset</button>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="surface-card h-100">
+      <div class="section-heading">
+        <h2>Saved Conversations</h2>
+        <span class="sub" id="historyCountLabel">0 sessions</span>
+      </div>
+      <div id="historyList" class="d-flex flex-column gap-2">
+        <div class="text-secondary small text-center py-4">Loading history...</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="surface-card h-100" id="historyDetailCard">
+      <div class="text-center py-5 text-secondary">
+        <div class="mb-2 fw-semibold">Select a conversation to view its full transcript</div>
+        <div class="small">You can export transcripts as TXT or JSON, resume them in Chat, or delete them.</div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/history.js') }}"></script>
+{% endblock %}

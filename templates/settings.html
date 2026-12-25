@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Settings – {{ app_name }}{% endblock %}
+{% block header_title %}Personalization &amp; Settings{% endblock %}
+{% block header_subtitle %}Customize your nickname, light/dark pastel theme, chat preferences, and memory.{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <!-- Profile Card -->
+  <div class="col-md-6">
+    <div class="surface-card h-100">
+      <div class="pastel-card bg-mint mb-3 py-3">
+        <h2 class="h6 fw-bold mb-1">Profile &amp; Welcome Greeting</h2>
+        <div class="small">Personalize how RuleWise AI greets and addresses you.</div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label small fw-semibold" for="settingNickname">User Nickname</label>
+        <input type="text" id="settingNickname" class="form-control" placeholder="e.g. Aisvarya" value="{{ user_settings.nickname }}" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Appearance Card -->
+  <div class="col-md-6">
+    <div class="surface-card h-100">
+      <div class="pastel-card bg-lavender mb-3 py-3">
+        <h2 class="h6 fw-bold mb-1">Appearance</h2>
+        <div class="small">Switch between the default pastel light theme and dark mode.</div>
+      </div>
+      <div class="d-flex gap-3">
+        <label class="flex-fill p-3 rounded-4 border cursor-pointer" style="background: var(--bg-subtle); cursor: pointer;">
+          <input type="radio" name="themeOption" value="light" class="form-check-input me-2" {% if user_settings.theme != 'dark' %}checked{% endif %} />
+          <span class="fw-semibold small">Pastel Light (Default)</span>
+        </label>
+        <label class="flex-fill p-3 rounded-4 border cursor-pointer" style="background: var(--bg-subtle); cursor: pointer;">
+          <input type="radio" name="themeOption" value="dark" class="form-check-input me-2" {% if user_settings.theme == 'dark' %}checked{% endif %} />
+          <span class="fw-semibold small">Dark Mode</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chat Preferences -->
+  <div class="col-md-6">
+    <div class="surface-card h-100">
+      <div class="pastel-card bg-yellow mb-3 py-3">
+        <h2 class="h6 fw-bold mb-1">Chat Preferences</h2>
+        <div class="small">Control explainability panel visibility and prompt chips.</div>
+      </div>
+      <div class="form-check form-switch mb-3">
+        <input class="form-check-input" type="checkbox" id="settingTransparency" {% if user_settings.show_transparency %}checked{% endif %} />
+        <label class="form-check-label small fw-semibold" for="settingTransparency">Show Rule Transparency Panel by default</label>
+      </div>
+      <div class="form-check form-switch">
+        <input class="form-check-input" type="checkbox" id="settingSuggestions" {% if user_settings.show_suggestions %}checked{% endif %} />
+        <label class="form-check-label small fw-semibold" for="settingSuggestions">Show Smart Suggested Question Chips</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Privacy & Memory Reset -->
+  <div class="col-md-6">
+    <div class="surface-card h-100">
+      <div class="pastel-card bg-pink mb-3 py-3">
+        <h2 class="h6 fw-bold mb-1">Privacy &amp; Memory Reset</h2>
+        <div class="small">Control SQLite history persistence and clear session context.</div>
+      </div>
+      <div class="form-check form-switch mb-3">
+        <input class="form-check-input" type="checkbox" id="settingSaveHistory" {% if user_settings.save_history %}checked{% endif %} />
+        <label class="form-check-label small fw-semibold" for="settingSaveHistory">Save conversations to SQLite History</label>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <button type="button" class="btn-soft" id="settingsClearMemoryBtn">Reset Conversation Memory</button>
+        <button type="button" class="btn-soft" id="settingsResetAllBtn">Reset All Settings</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mt-4 d-flex justify-content-end">
+  <button class="btn-teal px-4" id="saveSettingsBtn">Save Preferences</button>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+{% endblock %}

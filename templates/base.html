@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="{{ user_settings.theme | default('light') }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}{{ app_name }}{% endblock %} – {{ app_tagline }}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="app-shell">
+    <!-- Slim Vertical Left Sidebar -->
+    <aside class="sidebar" id="appSidebar" aria-label="Primary Navigation">
+      <a href="{{ url_for('index') }}" class="sidebar-brand">
+        <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="RuleWise AI Logo" />
+        <div>
+          <div class="brand-title">RuleWise AI</div>
+          <div class="brand-sub">No Guesswork</div>
+        </div>
+      </a>
+
+      <nav class="sidebar-nav">
+        <a href="{{ url_for('index') }}" class="nav-pill-item {% if active_page == 'dashboard' %}active{% endif %}">
+          <span class="nav-icon-circle">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/></svg>
+          </span>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="{{ url_for('chat_page') }}" class="nav-pill-item {% if active_page == 'chat' %}active{% endif %}">
+          <span class="nav-icon-circle">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </span>
+          <span>Chat Assistant</span>
+        </a>
+
+        <a href="{{ url_for('history_page') }}" class="nav-pill-item {% if active_page == 'history' %}active{% endif %}">
+          <span class="nav-icon-circle">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+          </span>
+          <span>Conversation History</span>
+        </a>
+
+        <a href="{{ url_for('analytics_page') }}" class="nav-pill-item {% if active_page == 'analytics' %}active{% endif %}">
+          <span class="nav-icon-circle">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </span>
+          <span>Analytics</span>
+        </a>
+
+        <a href="{{ url_for('rules_page') }}" class="nav-pill-item {% if active_page == 'rules' %}active{% endif %}">
+          <span class="nav-icon-circle">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </span>
+          <span>Rule Management</span>
+        </a>
+
+        <a href="{{ url_for('playground_page') }}" class="nav-pill-item {% if active_page == 'playground' %}active{% endif %}">
+          <span class="nav-icon-circle">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </span>
+          <span>Rule Testing</span>
+        </a>
+
+        <a href="{{ url_for('admin_page') }}" class="nav-pill-item {% if active_page == 'admin' %}active{% endif %}">
+          <span class="nav-icon-circle">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </span>
+          <span>Admin Portal</span>
+        </a>
+
+        <a href="{{ url_for('settings_page') }}" class="nav-pill-item {% if active_page == 'settings' %}active{% endif %}">
+          <span class="nav-icon-circle">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </span>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="offline-badge">
+          <span class="offline-dot"></span>
+          <span>100% Rule-Based · Offline Ready</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="d-flex align-items-center gap-3">
+          <button class="icon-circle-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="header-greeting">
+            <h1>
+              {% block header_title %}
+                Welcome back{% if user_settings.nickname %}, {{ user_settings.nickname }}{% endif %}!
+              {% endblock %}
+            </h1>
+            <p>{% block header_subtitle %}Your intelligent conversations start here.{% endblock %}</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <form class="search-pill" id="globalSearchForm">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="globalSearchInput" placeholder="Search conversations..." aria-label="Search conversations" />
+          </form>
+
+          <div class="dropdown">
+            <button class="icon-circle-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="notif-badge d-none" id="notifBadge">0</span>
+            </button>
+            <div class="dropdown-menu dropdown-menu-end p-3 shadow-sm border-0" style="width: 300px; border-radius: 20px;">
+              <div class="fw-bold small mb-2">RuleWise Alerts</div>
+              <div id="notifList" class="small text-secondary">Checking latest insights...</div>
+            </div>
+          </div>
+
+          <a href="{{ url_for('settings_page') }}" class="avatar-pill" title="Personalization & Settings">
+            <span class="avatar-circle">
+              {{ (user_settings.nickname[0] if user_settings.nickname else 'R') | upper }}
+            </span>
+            <span class="small fw-semibold d-none d-sm-inline">
+              {{ user_settings.nickname if user_settings.nickname else 'Guest User' }}
+            </span>
+          </a>
+        </div>
+      </header>
+
+      <main>
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1080;">
+    <div id="appToast" class="toast align-items-center border-0 shadow" role="alert" style="border-radius: 16px;">
+      <div class="d-flex">
+        <div class="toast-body fw-medium" id="appToastBody">Done</div>
+        <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
